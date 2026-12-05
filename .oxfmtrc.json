@@ -1,4 +1,4 @@
 {
   "singleQuote": true,
-  "ignorePatterns": ["package-lock.json"]
+  "ignorePatterns": ["package-lock.json", "__fixtures__/**"]
 }

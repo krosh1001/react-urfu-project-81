@@ -17,6 +17,6 @@ export default class HexletCode {
     const { url = '#', method = 'post', ...rest } = options;
     const builder = new FormBuilder(template);
     build(builder);
-    return new Tag('form', { action: url, method, ...rest }).toString();
+    return new Tag('form', { action: url, method, ...rest }, builder.toString()).toString();
   }
 }

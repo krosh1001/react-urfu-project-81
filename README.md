@@ -16,16 +16,47 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
-
 ```bash
 git clone https://github.com/krosh1001/react-urfu-project-81.git
 cd react-urfu-project-81
+make install
+make build
 ```
+
+Проверки: `make lint`, `make typecheck`, `make test`, `make test-coverage`.
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```ts
+import HexletCode from '@hexlet/code';
+
+const template = { name: 'rob', job: 'hexlet', gender: 'm' };
+
+HexletCode.formFor(template, { method: 'post' }, (f) => {
+  f.input('name');
+  f.input('job', { as: 'textarea' });
+});
+// <form action="#" method="post">
+//   <input name="name" type="text" value="rob">
+//   <textarea cols="20" rows="40" name="job">hexlet</textarea>
+// </form>
+
+// Дополнительные атрибуты поля
+HexletCode.formFor(template, {}, (f) => {
+  f.input('name', { class: 'user-input' });
+});
+// <form action="#" method="post"><input name="name" type="text" value="rob" class="user-input"></form>
+
+// Переопределение размеров textarea
+HexletCode.formFor(template, { url: '/users' }, (f) => {
+  f.input('job', { as: 'textarea', rows: 50, cols: 50 });
+});
+// <form action="/users" method="post"><textarea cols="50" rows="50" name="job">hexlet</textarea></form>
+
+// Поля нет в шаблоне — ошибка
+HexletCode.formFor(template, {}, (f) => f.input('age'));
+// Error: Field 'age' does not exist in the template.
+```
 
 ---
 
