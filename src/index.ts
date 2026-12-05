@@ -1,4 +1,5 @@
 import FormBuilder, { type Template } from './FormBuilder.js';
+import renderForm from './render.js';
 import Tag, { type Attributes } from './Tag.js';
 
 export { Tag };
@@ -17,6 +18,6 @@ export default class HexletCode {
     const { url = '#', method = 'post', ...rest } = options;
     const builder = new FormBuilder(template);
     build(builder);
-    return new Tag('form', { action: url, method, ...rest }, builder.toString()).toString();
+    return renderForm({ action: url, method, ...rest }, builder.fields);
   }
 }

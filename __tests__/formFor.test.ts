@@ -46,6 +46,24 @@ describe('formFor', () => {
     expect(form).toBe(readFixture('textareaCustomSize.html'));
   });
 
+  test('submit with default value', () => {
+    const form = HexletCode.formFor(template, { method: 'post' }, (f) => {
+      f.input('name');
+      f.input('job', { as: 'textarea' });
+      f.submit();
+    });
+    expect(form).toBe(readFixture('submitDefault.html'));
+  });
+
+  test('submit with custom value', () => {
+    const form = HexletCode.formFor(template, { method: 'post' }, (f) => {
+      f.input('name');
+      f.input('job', { as: 'textarea' });
+      f.submit('Wow');
+    });
+    expect(form).toBe(readFixture('submitCustom.html'));
+  });
+
   test('throws on unknown field', () => {
     expect(() =>
       HexletCode.formFor(template, { url: '/users' }, (f) => {

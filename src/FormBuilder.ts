@@ -1,13 +1,16 @@
-import Tag, { type Attributes } from './Tag.js';
+import type { Attributes } from './Tag.js';
 
 export type Template = Record<string, string | number>;
 
 export type InputOptions = Attributes & { as?: 'input' | 'textarea' };
 
-const textareaDefaults: Attributes = { cols: 20, rows: 40 };
+export type Field =
+  | { kind: 'input'; name: string; value: string; attributes: Attributes }
+  | { kind: 'textarea'; name: string; value: string; attributes: Attributes }
+  | { kind: 'submit'; value: string };
 
 export default class FormBuilder {
-  private readonly fields: Tag[] = [];
+  readonly fields: Field[] = [];
 
   constructor(readonly template: Template) {}
 
@@ -17,15 +20,10 @@ export default class FormBuilder {
     }
     const { as = 'input', ...attributes } = options;
     const value = String(this.template[name]);
-
-    if (as === 'textarea') {
-      this.fields.push(new Tag('textarea', { ...textareaDefaults, ...attributes, name }, value));
-      return;
-    }
-    this.fields.push(new Tag('input', { name, type: 'text', value, ...attributes }));
+    this.fields.push({ kind: as, name, value, attributes });
   }
 
-  toString(): string {
-    return this.fields.map((field) => field.toString()).join('');
+  submit(value = 'Save'): void {
+    this.fields.push({ kind: 'submit', value });
   }
 }
