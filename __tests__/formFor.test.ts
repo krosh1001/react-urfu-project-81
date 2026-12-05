@@ -10,17 +10,17 @@ const template = { name: 'rob', job: 'hexlet', gender: 'm' };
 describe('formFor', () => {
   test('empty form with defaults', () => {
     const form = HexletCode.formFor(template, {}, () => {});
-    expect(form).toBe('<form action="#" method="post"></form>');
+    expect(form).toBe('<form method="post" action="#"></form>');
   });
 
   test('empty form with url', () => {
     const form = HexletCode.formFor(template, { url: '/users' }, () => {});
-    expect(form).toBe('<form action="/users" method="post"></form>');
+    expect(form).toBe('<form method="post" action="/users"></form>');
   });
 
   test('empty form with method', () => {
     const form = HexletCode.formFor(template, { url: '/users', method: 'get' }, () => {});
-    expect(form).toBe('<form action="/users" method="get"></form>');
+    expect(form).toBe('<form method="get" action="/users"></form>');
   });
 
   test('input and textarea fields', () => {
@@ -62,6 +62,14 @@ describe('formFor', () => {
       f.submit('Wow');
     });
     expect(form).toBe(readFixture('submitCustom.html'));
+  });
+
+  test('custom label text and attributes', () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input('name', { label: 'User', labelHtml: { class: 'form-label', id: 'name-label' } });
+      f.submit('Ok');
+    });
+    expect(form).toBe(readFixture('labelAttributes.html'));
   });
 
   test('throws on unknown field', () => {

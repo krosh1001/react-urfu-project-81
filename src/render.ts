@@ -3,13 +3,15 @@ import Tag, { type Attributes } from './Tag.js';
 
 const textareaDefaults: Attributes = { cols: 20, rows: 40 };
 
-const capitalize = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
-
 const renderField = (field: Field): string => {
   if (field.kind === 'submit') {
     return new Tag('input', { type: 'submit', value: field.value }).toString();
   }
-  const label = new Tag('label', { for: field.name }, capitalize(field.name)).toString();
+  const label = new Tag(
+    'label',
+    { for: field.name, ...field.labelAttributes },
+    field.label,
+  ).toString();
   const control =
     field.kind === 'textarea'
       ? new Tag(

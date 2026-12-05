@@ -37,7 +37,7 @@ HexletCode.formFor(template, { method: 'post' }, (f) => {
   f.input('job', { as: 'textarea' });
   f.submit('Wow');
 });
-// <form action="#" method="post">
+// <form method="post" action="#">
 //   <label for="name">Name</label>
 //   <input name="name" type="text" value="rob">
 //   <label for="job">Job</label>
@@ -47,19 +47,25 @@ HexletCode.formFor(template, { method: 'post' }, (f) => {
 
 // Кнопка без текста получает значение Save
 HexletCode.formFor(template, {}, (f) => f.submit());
-// <form action="#" method="post"><input type="submit" value="Save"></form>
+// <form method="post" action="#"><input type="submit" value="Save"></form>
 
 // Дополнительные атрибуты поля
 HexletCode.formFor(template, {}, (f) => {
   f.input('name', { class: 'user-input' });
 });
-// <form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"></form>
+// <form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"></form>
+
+// Свой текст и атрибуты метки
+HexletCode.formFor(template, {}, (f) => {
+  f.input('name', { label: 'User', labelHtml: { class: 'form-label' } });
+});
+// <form method="post" action="#"><label for="name" class="form-label">User</label><input name="name" type="text" value="rob"></form>
 
 // Переопределение размеров textarea
 HexletCode.formFor(template, { url: '/users' }, (f) => {
   f.input('job', { as: 'textarea', rows: 50, cols: 50 });
 });
-// <form action="/users" method="post"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>
+// <form method="post" action="/users"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>
 
 // Поля нет в шаблоне — ошибка
 HexletCode.formFor(template, {}, (f) => f.input('age'));
